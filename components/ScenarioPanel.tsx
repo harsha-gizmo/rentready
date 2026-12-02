@@ -132,7 +132,7 @@ export function ScenarioPanel({ initialScenario, onScenarioChange }: Props) {
           <div className={styles.resultRow}>
             <span className={styles.resultLabel}>Difference</span>
             <span className={`${styles.resultValue} num ${diff !== null ? (diff >= 0 ? styles.resultValuePos : styles.resultValueNeg) : ""}`}>
-              {diff !== null ? (diff >= 0 ? "+" : "") + formatMoney(diff) : "—"}
+              {diff !== null ? (diff >= 0 ? "+" : "") + formatMoney(diff) : "-"}
             </span>
           </div>
           <div className={styles.resultRow}>
@@ -140,7 +140,7 @@ export function ScenarioPanel({ initialScenario, onScenarioChange }: Props) {
             <span className={`${styles.resultValue} num`}>
               {result.breakEvenDays !== null && isFinite(result.breakEvenDays) && result.breakEvenDays >= 0
                 ? `${result.breakEvenDays.toFixed(1)} days`
-                : result.breakEvenNote.includes("cannot") ? "Cannot match" : "—"}
+                : result.breakEvenNote.includes("cannot") ? "Cannot match" : "-"}
             </span>
           </div>
           <p className={styles.resultNote}>{result.breakEvenNote}</p>
@@ -153,7 +153,7 @@ export function ScenarioPanel({ initialScenario, onScenarioChange }: Props) {
       <div className={styles.saveRow} style={{ marginTop: "var(--space-4)", borderTop: "1px solid var(--color-border)", paddingTop: "var(--space-3)" }}>
         <button className={styles.btnSecondary} onClick={handleSave} type="button" disabled={errors.length > 0}>Save scenario</button>
         {saveFeedback === "saved" && <span className={styles.saveConfirm} role="status">Saved</span>}
-        {saveFeedback === "error" && <span className={styles.saveError} role="alert">Save failed — storage unavailable</span>}
+        {saveFeedback === "error" && <span className={styles.saveError} role="alert">Save failed : storage unavailable</span>}
       </div>
     </div>
   );

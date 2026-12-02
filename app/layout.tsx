@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "RentReady — Rental Pricing Decision Support",
+  title: "RentReady : Rental Pricing Decision Support",
   description: "Rental pricing decision support for independent landlords",
 };
 

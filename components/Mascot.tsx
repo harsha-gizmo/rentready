@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 const EASE3: [number, number, number, number] = [0.4, 0, 0.6, 1];
 
-// Shared blink keyframes — double-blink every ~6 seconds
+// Shared blink keyframes : double-blink every ~6 seconds
 const BLINK_KF = [1, 1, 0.07, 1, 1, 0.07, 1, 1];
 const BLINK_T  = [0, 0.38, 0.4, 0.44, 0.58, 0.60, 0.64, 1];
 
@@ -12,7 +12,7 @@ export function Mascot({ style }: { style?: React.CSSProperties }) {
   return (
     <div style={{ position: "relative", display: "inline-block", lineHeight: 0, ...style }}>
 
-      {/* Ground shadow — shrinks as character floats up */}
+      {/* Ground shadow : shrinks as character floats up */}
       <motion.div
         style={{
           position: "absolute",
@@ -153,7 +153,7 @@ export function Mascot({ style }: { style?: React.CSSProperties }) {
         <ellipse cx="100" cy="174" rx="53" ry="58" fill="url(#rr_bodyV)" />
         {/* shirt collar */}
         <ellipse cx="100" cy="124" rx="20" ry="10" fill="#e8eaf2" />
-        {/* lime green TIE — sways opposite to body */}
+        {/* lime green TIE : sways opposite to body */}
         <motion.g
           style={{ transformOrigin: "100px 132px" }}
           animate={{ skewX: [-3, 3, -3] }}
@@ -208,7 +208,7 @@ export function Mascot({ style }: { style?: React.CSSProperties }) {
 
         {/* ── HEAD ── */}
         <circle cx="100" cy="72" r="54" fill="url(#rr_headBase)" filter="url(#rr_drop)" />
-        {/* specular highlight — the key 3D cue */}
+        {/* specular highlight : the key 3D cue */}
         <circle cx="100" cy="72" r="54" fill="url(#rr_headSpec)" />
         {/* rim light on lit (left) edge */}
         <path d="M 50 46 Q 40 72 54 102"

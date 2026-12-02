@@ -95,7 +95,7 @@ export function WorkspaceClient({ data, onBack }: Props) {
             <span>6 beds · 2 baths</span>
             <span>MLS {data.meta.property.mlsId}</span>
             <span>Block {data.meta.property.block}, Lot {data.meta.property.lot}</span>
-            <span>Lease: June 1, 2027 — May 31, 2028 ({data.leaseTerm.totalDays} days)</span>
+            <span>Lease: June 1, 2027 : May 31, 2028 ({data.leaseTerm.totalDays} days)</span>
             <a href="https://www.zillow.com/homedetails/183-Hamilton-St-New-Brunswick-NJ-08901/39104354_zpid/" target="_blank" rel="noopener noreferrer">View listing [S04]</a>
           </div>
         </div>
@@ -150,7 +150,7 @@ export function WorkspaceClient({ data, onBack }: Props) {
               </motion.div>
               <motion.div className={styles.kpiCard} variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } } }}>
                 <div className={styles.kpiLabel}>Comp Median</div>
-                <div className={`${styles.kpiValue} num`}>{compAnalysis.median ? formatMoney(compAnalysis.median) : "—"}</div>
+                <div className={`${styles.kpiValue} num`}>{compAnalysis.median ? formatMoney(compAnalysis.median) : "-"}</div>
                 <div className={styles.kpiSub}>asking rents · unverified</div>
               </motion.div>
               <motion.div className={styles.kpiCard} variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } } }}>
@@ -233,7 +233,7 @@ export function WorkspaceClient({ data, onBack }: Props) {
                   <div className={styles.saveRow}>
                     <button className={styles.btnSecondary} onClick={handleSaveNote} type="button">Save note</button>
                     {noteSaveStatus === "saved" && <span className={styles.saveConfirm} role="status">Saved locally</span>}
-                    {noteSaveStatus === "error" && <span className={styles.saveError} role="alert">Save failed — storage unavailable</span>}
+                    {noteSaveStatus === "error" && <span className={styles.saveError} role="alert">Save failed : storage unavailable</span>}
                   </div>
                 </div>
               </div>
@@ -306,7 +306,7 @@ function AiResultDisplay({ result }: { result: AiResult }) {
   const isSuccess = result.stage1Status === "success" || result.stage2Status === "success";
   const isSkipped = result.stage1Status === "skipped";
   const iconClass = isSkipped ? styles.aiStatusIconSkipped : isSuccess ? styles.aiStatusIconSuccess : styles.aiStatusIconFailed;
-  const iconText = isSkipped ? "—" : isSuccess ? "✓" : "!";
+  const iconText = isSkipped ? "-" : isSuccess ? "✓" : "!";
 
   return (
     <>

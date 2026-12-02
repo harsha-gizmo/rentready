@@ -78,7 +78,7 @@ export function DynamicWorkspace({ result, onReset }: Props) {
           </button>
         </header>
         <main className={styles.main} style={{ textAlign: "center", paddingTop: "var(--space-12)", color: "var(--color-muted)" }}>
-          No listing data — extraction failed or was skipped.
+          No listing data : extraction failed or was skipped.
         </main>
       </>
     );
@@ -113,14 +113,14 @@ export function DynamicWorkspace({ result, onReset }: Props) {
             {listing.bathrooms && <span>{listing.bathrooms} bath{listing.bathrooms !== 1 ? "s" : ""}</span>}
             {listing.squareFeet && <span>{listing.squareFeet.toLocaleString()} sq ft</span>}
             {listing.propertyType && <span>{listing.propertyType}</span>}
-            {listing.leaseStart && listing.leaseEnd && <span>Lease: {listing.leaseStart} — {listing.leaseEnd} ({leaseDays} days)</span>}
+            {listing.leaseStart && listing.leaseEnd && <span>Lease: {listing.leaseStart} : {listing.leaseEnd} ({leaseDays} days)</span>}
             {result.sourceUrl && <a href={result.sourceUrl} target="_blank" rel="noopener noreferrer">View original listing</a>}
           </div>
         </div>
         <div className={styles.propertyAsk}>
           <div className={styles.propertyAskLabel}>Asking rent</div>
           <div className={`${styles.propertyAskValue} num`}>
-            {baseRent > 0 ? `${formatMoney(baseRent)}/mo` : "—"}
+            {baseRent > 0 ? `${formatMoney(baseRent)}/mo` : "-"}
           </div>
           <div className={styles.propertyAskSub}>
             <span className="status-provisional">AI-extracted · unverified</span>
@@ -137,17 +137,17 @@ export function DynamicWorkspace({ result, onReset }: Props) {
         >
           <motion.div className={styles.kpiCard} variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } } }}>
             <div className={styles.kpiLabel}>Monthly Rent</div>
-            <div className={`${styles.kpiValue} num`}>{baseRent > 0 ? formatMoney(baseRent) : "—"}</div>
+            <div className={`${styles.kpiValue} num`}>{baseRent > 0 ? formatMoney(baseRent) : "-"}</div>
             <div className={styles.kpiSub}>AI-extracted · unverified</div>
           </motion.div>
           <motion.div className={styles.kpiCard} variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } } }}>
             <div className={styles.kpiLabel}>Bedrooms</div>
-            <div className={styles.kpiValue}>{listing.bedrooms ?? "—"}</div>
+            <div className={styles.kpiValue}>{listing.bedrooms ?? "-"}</div>
             <div className={styles.kpiSub}>{listing.bathrooms ? `${listing.bathrooms} bath` : "baths unknown"}</div>
           </motion.div>
           <motion.div className={styles.kpiCard} variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } } }}>
             <div className={styles.kpiLabel}>Property Type</div>
-            <div className={styles.kpiValue} style={{ fontSize: "var(--text-xl)", letterSpacing: 0 }}>{listing.propertyType ?? "—"}</div>
+            <div className={styles.kpiValue} style={{ fontSize: "var(--text-xl)", letterSpacing: 0 }}>{listing.propertyType ?? "-"}</div>
             <div className={styles.kpiSub}>{listing.squareFeet ? `${listing.squareFeet.toLocaleString()} sq ft` : "size unknown"}</div>
           </motion.div>
           <motion.div className={styles.kpiCard} variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } } }}>
@@ -158,7 +158,7 @@ export function DynamicWorkspace({ result, onReset }: Props) {
         </motion.div>
 
         <div className={styles.researchNotice}>
-          AI extraction confidence: <strong>{listing.confidence}</strong>.{listing.extractionNotes && ` ${listing.extractionNotes}`}{" "}All data unverified — confirm against the original listing before making decisions.
+          AI extraction confidence: <strong>{listing.confidence}</strong>.{listing.extractionNotes && ` ${listing.extractionNotes}`}{" "}All data unverified : confirm against the original listing before making decisions.
         </div>
 
         <motion.div className={`${styles.decisionBanner} ${styles.decisionHold}`} role="region" aria-label="Decision" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}>
@@ -213,16 +213,16 @@ export function DynamicWorkspace({ result, onReset }: Props) {
                 <div className={styles.resultRow}>
                   <span className={styles.resultLabel}>Difference</span>
                   <span className={`${styles.resultValue} num ${isFinite(diff) ? (diff >= 0 ? styles.resultValuePos : styles.resultValueNeg) : ""}`}>
-                    {isFinite(diff) ? (diff >= 0 ? "+" : "") + formatMoney(diff) : "—"}
+                    {isFinite(diff) ? (diff >= 0 ? "+" : "") + formatMoney(diff) : "-"}
                   </span>
                 </div>
                 <div className={styles.resultRow}>
                   <span className={styles.resultLabel}>Break-even vacancy</span>
                   <span className={`${styles.resultValue} num`}>
-                    {breakEven !== null && isFinite(breakEven) && breakEven >= 0 ? `${breakEven.toFixed(1)} days` : breakEven !== null && breakEven < 0 ? "Cannot match" : "—"}
+                    {breakEven !== null && isFinite(breakEven) && breakEven >= 0 ? `${breakEven.toFixed(1)} days` : breakEven !== null && breakEven < 0 ? "Cannot match" : "-"}
                   </span>
                 </div>
-                <p className={styles.resultNote}>Hypothetical gross collection only — not NOI, profit, or expected revenue.</p>
+                <p className={styles.resultNote}>Hypothetical gross collection only : not NOI, profit, or expected revenue.</p>
               </>
             )}
           </motion.div>
@@ -270,7 +270,7 @@ export function DynamicWorkspace({ result, onReset }: Props) {
         </div>
 
         <motion.div className={styles.panel} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.3, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}>
-          <div className={styles.panelHeader}>Before deciding on rent — verify these</div>
+          <div className={styles.panelHeader}>Before deciding on rent : verify these</div>
           <ul className={styles.checklist}>
             {[
               "Confirm asking rent against original listing (AI extraction may have errors)",

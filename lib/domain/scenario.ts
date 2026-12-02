@@ -72,12 +72,12 @@ export function runScenario(input: ScenarioInput, leaseDays = LEASE_DAYS): Scena
 }
 
 export function formatMoney(cents: number): string {
-  if (!isFinite(cents)) return "—";
+  if (!isFinite(cents)) return "-";
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(cents);
 }
 
 export function formatMoneyExact(cents: number): string {
-  if (!isFinite(cents)) return "—";
+  if (!isFinite(cents)) return "-";
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(cents);
 }
 

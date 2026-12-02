@@ -82,7 +82,7 @@ export function PropertySearch({ cases, onResult, onManual, onCase }: Props) {
 
       if (!data.listing) {
         const reason = data.extractionStatus === "skipped"
-          ? "Page fetched but AI extraction requires ANTHROPIC_API_KEY — set it in .env.local."
+          ? "Page fetched but AI extraction requires ANTHROPIC_API_KEY : set it in .env.local."
           : "Page fetched but AI could not extract listing details. Try entering manually.";
         setError(reason);
         setLoading(false);
@@ -107,7 +107,7 @@ export function PropertySearch({ cases, onResult, onManual, onCase }: Props) {
             Rent<span>Ready</span>
           </motion.div>
           <motion.p variants={heroItem} className={searchStyles.heroSub}>
-            Paste any rental listing URL. Get structured pricing analysis, extracted details, and a decision framework — in seconds.
+            Paste any rental listing URL. Get structured pricing analysis, extracted details, and a decision framework : in seconds.
           </motion.p>
           <motion.div variants={heroItem} className={searchStyles.featureRow}>
             {["AI extraction", "Rent scenario modeling", "Verification checklist", "Comparable analysis"].map(f => (
@@ -222,7 +222,7 @@ export function PropertySearch({ cases, onResult, onManual, onCase }: Props) {
                 </div>
                 <div className={searchStyles.caseCardBottom}>
                   <span className={searchStyles.caseCardRent}>
-                    {p ? `$${p.askingRent.toLocaleString()}/mo` : "—"}
+                    {p ? `$${p.askingRent.toLocaleString()}/mo` : ":"}
                   </span>
                   <span
                     className={searchStyles.caseCardBadge}

@@ -21,7 +21,7 @@ export function computeDecision(
   const occupancyMissing = regulatoryChecklist.some((r) => r.item.toLowerCase().includes("occupancy") && r.status === "missing");
 
   if (lawfulRentMissing) {
-    blockingIssues.push("Lawful base rent not established — cannot determine if increase is legally permissible");
+    blockingIssues.push("Lawful base rent not established : cannot determine if increase is legally permissible");
   }
   if (occupancyMissing) {
     blockingIssues.push("Official certificate of occupancy not obtained");

@@ -30,7 +30,7 @@
       "url": "https://www.zillow.com/homedetails/4219-baltimore-ave-philadelphia-pa-19104/",
       "sourceType": "listing",
       "family": "zillow",
-      "label": "Zillow — 4219 Baltimore Ave",
+      "label": "Zillow : 4219 Baltimore Ave",
       "checkedOn": "2026-12-01",
       "effectivePeriod": "2026-11-01/2026-12-01",
       "retrievalStatus": "retrieved",
@@ -41,7 +41,7 @@
       "url": "https://www.redfin.com/PA/Philadelphia/4219-Baltimore-Ave-19104/",
       "sourceType": "aggregator",
       "family": "redfin",
-      "label": "Redfin — 4219 Baltimore Ave",
+      "label": "Redfin : 4219 Baltimore Ave",
       "checkedOn": "2026-12-01",
       "effectivePeriod": null,
       "retrievalStatus": "retrieved",
@@ -52,7 +52,7 @@
       "url": "https://property.phila.gov/",
       "sourceType": "parcel-aggregator",
       "family": "phila-opa",
-      "label": "Philadelphia OPA — Account 272042900",
+      "label": "Philadelphia OPA : Account 272042900",
       "checkedOn": "2026-12-01",
       "effectivePeriod": null,
       "retrievalStatus": "retrieved",
@@ -63,7 +63,7 @@
       "url": "https://www.phila.gov/departments/department-of-licenses-and-inspections/",
       "sourceType": "regulatory",
       "family": "phila-li",
-      "label": "Philadelphia L&I — Rental License",
+      "label": "Philadelphia L&I : Rental License",
       "checkedOn": "2026-12-01",
       "effectivePeriod": null,
       "retrievalStatus": "not-retrieved",
@@ -85,7 +85,7 @@
       "url": "https://www.zillow.com/homedetails/4109-baltimore-ave-philadelphia-pa/",
       "sourceType": "comp-listing",
       "family": "comp-balt-4109",
-      "label": "4109 Baltimore Ave — Zillow",
+      "label": "4109 Baltimore Ave : Zillow",
       "checkedOn": "2026-12-01",
       "effectivePeriod": "2027-09-01/2028-08-31",
       "retrievalStatus": "retrieved",
@@ -96,7 +96,7 @@
       "url": "https://www.apartments.com/4314-walnut-st-1-philadelphia-pa/",
       "sourceType": "comp-listing",
       "family": "comp-walnut-4314",
-      "label": "4314 Walnut St #1 — Apartments.com",
+      "label": "4314 Walnut St #1 : Apartments.com",
       "checkedOn": "2026-12-01",
       "effectivePeriod": "2027-09-01/2028-08-31",
       "retrievalStatus": "retrieved",
@@ -107,7 +107,7 @@
       "url": "https://www.zillow.com/homedetails/4415-spruce-st-philadelphia-pa/",
       "sourceType": "comp-listing",
       "family": "comp-spruce-4415",
-      "label": "4415 Spruce St — Zillow",
+      "label": "4415 Spruce St : Zillow",
       "checkedOn": "2026-12-01",
       "effectivePeriod": "2027-09-01/2028-08-31",
       "retrievalStatus": "retrieved",
@@ -265,17 +265,17 @@
   },
   "regulatoryChecklist": [
     {
-      "item": "Rental license — Philadelphia Code §9-3902",
+      "item": "Rental license : Philadelphia Code §9-3902",
       "status": "missing",
       "action": "Obtain rental license from Philadelphia Dept of Licenses & Inspections before renting"
     },
     {
-      "item": "Certificate of Rental Suitability (CRS) — required before occupancy",
+      "item": "Certificate of Rental Suitability (CRS) : required before occupancy",
       "status": "missing",
       "action": "Obtain CRS from L&I and provide copy to tenant as required"
     },
     {
-      "item": "Lead paint disclosure — pre-1978 construction",
+      "item": "Lead paint disclosure : pre-1978 construction",
       "status": "unresolved",
       "action": "Property built pre-1978; confirm lead paint disclosure and XRF inspection compliance"
     }

@@ -117,8 +117,8 @@ Respond with valid JSON only. Do not add commentary outside JSON.
 Property: 183 Hamilton St, New Brunswick, NJ
 Decision: Hold for Verification
 Asking rent: $5,665/mo | Lease: June 1, 2027 to May 31, 2028 (366 days)
-Key conflicts: rent_metric (asking $5,665 vs Redfin estimate $2,942 — different metrics), rent_control_threshold (2021 15% vs 2022 20% ordinance version unresolved), occupancy_certification (10 occupants marketed, no official certificate)
-Comparable market: 3 eligible asking rents ($6,436–$8,235, median $7,593) — low evidence (fewer than 5 needed)
+Key conflicts: rent_metric (asking $5,665 vs Redfin estimate $2,942 : different metrics), rent_control_threshold (2021 15% vs 2022 20% ordinance version unresolved), occupancy_certification (10 occupants marketed, no official certificate)
+Comparable market: 3 eligible asking rents ($6,436–$8,235, median $7,593) : low evidence (fewer than 5 needed)
 Missing: lawful base rent, official tax record, certificate of occupancy, confirmed rent control applicability`;
 
       const stage2 = await Promise.race([
