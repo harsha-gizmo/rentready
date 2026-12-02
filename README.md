@@ -2,7 +2,7 @@
 
 A rental pricing decision tool for independent landlords. Paste any listing URL from Zillow, Redfin, Craigslist, Apartments.com, Trulia, or anywhere else and get a structured breakdown of whether to retain, raise, lower, or hold your asking rent, backed by cross-referenced public evidence.
 
-**Live:** [rentready-harsha.netlify.app](https://rentready-harsha.netlify.app)
+**Live:** [rentready-harsha-1281.netlify.app](https://rentready-harsha-1281.netlify.app)
 
 ---
 
