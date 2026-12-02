@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { CaseData } from "@/lib/domain/types";
 import type { ResearchResult } from "@/lib/ai/extract-listing";
@@ -38,6 +38,25 @@ export function AppShell({ cases }: Props) {
     ? "manual"
     : "home";
 
+  const goHome = useCallback(() => {
+    setSelectedCase(null);
+    setMode("home");
+  }, []);
+
+  // Push a history entry whenever we leave home so browser back returns here
+  useEffect(() => {
+    if (activeKey !== "home") {
+      window.history.pushState({ view: activeKey }, "");
+    }
+  }, [activeKey]);
+
+  // Handle browser back button
+  useEffect(() => {
+    const onPop = () => goHome();
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [goHome]);
+
   return (
     <AnimatePresence mode="wait">
       <motion.div
@@ -48,11 +67,11 @@ export function AppShell({ cases }: Props) {
         transition={viewTransition}
       >
         {activeKey === "case" && (
-          <WorkspaceClient data={selectedCase!} onBack={() => setSelectedCase(null)} />
+          <WorkspaceClient data={selectedCase!} onBack={goHome} />
         )}
 
         {activeKey === "dynamic" && (
-          <DynamicWorkspace result={researchResult!} onReset={() => setMode("home")} />
+          <DynamicWorkspace result={researchResult!} onReset={goHome} />
         )}
 
         {activeKey === "manual" && (
@@ -64,7 +83,7 @@ export function AppShell({ cases }: Props) {
               </div>
               <button
                 type="button"
-                onClick={() => setMode("home")}
+                onClick={goHome}
                 style={{ background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.2)", color: "white", borderRadius: "var(--radius-sm)", padding: "2px 10px", fontSize: "var(--text-xs)", cursor: "pointer", fontFamily: "var(--font-body)" }}
               >
                 Back
@@ -83,7 +102,7 @@ export function AppShell({ cases }: Props) {
             cases={cases}
             onResult={(r) => { setResearchResult(r); setMode("dynamic"); }}
             onManual={() => setMode("manual")}
-            onCase={(c) => { setSelectedCase(c); setMode("home"); }}
+            onCase={(c) => { setSelectedCase(c); }}
           />
         )}
       </motion.div>
