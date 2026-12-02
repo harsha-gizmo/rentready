@@ -40,75 +40,53 @@ export function AppShell({ cases }: Props) {
 
   return (
     <AnimatePresence mode="wait">
-      {isCase && (
-        <motion.div
-          key="case"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={viewTransition}
-        >
-          <WorkspaceClient data={selectedCase} onBack={() => setSelectedCase(null)} />
-        </motion.div>
-      )}
+      <motion.div
+        key={activeKey}
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -10 }}
+        transition={viewTransition}
+      >
+        {activeKey === "case" && (
+          <WorkspaceClient data={selectedCase!} onBack={() => setSelectedCase(null)} />
+        )}
 
-      {!isCase && isDynamic && (
-        <motion.div
-          key="dynamic"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={viewTransition}
-        >
-          <DynamicWorkspace result={researchResult} onReset={() => setMode("home")} />
-        </motion.div>
-      )}
+        {activeKey === "dynamic" && (
+          <DynamicWorkspace result={researchResult!} onReset={() => setMode("home")} />
+        )}
 
-      {!isCase && !isDynamic && isManual && (
-        <motion.div
-          key="manual"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={viewTransition}
-        >
-          <header className={styles.header} role="banner">
-            <div className={styles.headerBrand}>
-              <span className={styles.headerTitle}>RentReady</span>
-              <span className={styles.headerSub}>Harsha Rajendra</span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setMode("home")}
-              style={{ background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.2)", color: "white", borderRadius: "var(--radius-sm)", padding: "2px 10px", fontSize: "var(--text-xs)", cursor: "pointer", fontFamily: "var(--font-body)" }}
-            >
-              Back
-            </button>
-          </header>
-          <main className={styles.main} style={{ maxWidth: 820 }}>
-            <ManualEntryForm
-              onResult={(r) => { setResearchResult(r); setMode("dynamic"); }}
-            />
-          </main>
-        </motion.div>
-      )}
+        {activeKey === "manual" && (
+          <>
+            <header className={styles.header} role="banner">
+              <div className={styles.headerBrand}>
+                <span className={styles.headerTitle}>RentReady</span>
+                <span className={styles.headerSub}>Harsha Rajendra</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMode("home")}
+                style={{ background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.2)", color: "white", borderRadius: "var(--radius-sm)", padding: "2px 10px", fontSize: "var(--text-xs)", cursor: "pointer", fontFamily: "var(--font-body)" }}
+              >
+                Back
+              </button>
+            </header>
+            <main className={styles.main} style={{ maxWidth: 820 }}>
+              <ManualEntryForm
+                onResult={(r) => { setResearchResult(r); setMode("dynamic"); }}
+              />
+            </main>
+          </>
+        )}
 
-      {!isCase && !isDynamic && !isManual && (
-        <motion.div
-          key="home"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={viewTransition}
-        >
+        {activeKey === "home" && (
           <PropertySearch
             cases={cases}
             onResult={(r) => { setResearchResult(r); setMode("dynamic"); }}
             onManual={() => setMode("manual")}
             onCase={(c) => { setSelectedCase(c); setMode("home"); }}
           />
-        </motion.div>
-      )}
+        )}
+      </motion.div>
     </AnimatePresence>
   );
 }
