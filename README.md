@@ -1,50 +1,40 @@
 # RentReady
 
-A rental pricing decision tool for independent landlords. Paste any listing URL — from Zillow, Redfin, Craigslist, Apartments.com, Trulia, or anywhere else — and get a structured breakdown of whether to retain, raise, lower, or hold your asking rent, backed by cross-referenced public evidence.
+A rental pricing decision tool for independent landlords. Paste any listing URL from Zillow, Redfin, Craigslist, Apartments.com, Trulia, or anywhere else and get a structured breakdown of whether to retain, raise, lower, or hold your asking rent, backed by cross-referenced public evidence.
 
 **Live:** [rentready-harsha.netlify.app](https://rentready-harsha.netlify.app)
 
 ---
 
-## What it does
+## How it works
 
-**Input:** a rental listing URL (or manual property entry)
-**Output:** a verified pricing decision — `RETAIN` / `RAISE` / `LOWER` / `HOLD FOR VERIFICATION` — with the supporting evidence, source conflicts, and plain-language reasoning shown side by side.
-
-The app works in three paths:
+You give the app a rental listing in one of three ways:
 
 1. **Paste a URL** — works with Zillow, Redfin, Craigslist, Apartments.com, Trulia, MLS syndications, local rental sites, and most public listing pages. The page is fetched server-side and key details are extracted by Claude AI.
 2. **Open a pre-researched case** — seven real cities (New Brunswick NJ, Philadelphia PA, Chicago IL, Miami FL, Seattle WA, Austin TX, Nashville TN) with fully worked evidence and decisions loaded instantly.
 3. **Enter manually** — type in the address, rent, bedrooms, and lease dates yourself and run the same analysis pipeline without needing a URL.
 
+You get back one of four decisions: **RETAIN / RAISE / LOWER / HOLD FOR VERIFICATION**, with the supporting evidence, source conflicts, and plain-language reasoning shown side by side.
+
 ---
 
 ## Features
 
-### Evidence pipeline
-- Extracts structured claims from listing text: asking rent, bedrooms, bathrooms, sqft, lease dates, occupancy, property type
-- Cross-references each claim against validated source records (Zillow, Redfin, county parcels, Census, city rent-control documents)
-- Flags semantic conflicts — e.g. asking rent vs. Redfin estimate, parcel value vs. MLS listing, rent-rule thresholds across different ordinance years
-- Marks each claim `accepted`, `review`, or `rejected` — never overwrites the original snapshot
-
-### Decision engine (pure TypeScript, no LLM)
-- Comparable analysis: filters eligible comps by bedroom count, lease timing, and rental basis; requires 5+ for a confident market call
-- Gross collection formula: `rent × 12 × (366 − vacantDays) / 366`, plus break-even days calculator
-- Legal gate: checks lawful base rent, Certificate of Occupancy, and applicable rent-control ordinance before allowing a final decision
-- Output is fully deterministic — AI cannot change a number, a legal status, or the decision gate
-
-### AI layers (Claude via Anthropic API)
-- **Stage 1 — Evidence:** reads listing excerpts and returns typed claims with quoted evidence spans and conflict notes
-- **Stage 2 — Explain:** turns the computed decision into a plain-language summary that cites specific source IDs
-- AI is optional — the snapshot and decision engine work without a key. If AI fails, the last valid result is kept and every open issue stays flagged
-
-### Landlord workspace
-- KPI strip: asking rent, gross annual collection, vacancy days, break-even
-- Rent + vacancy simulator: instant recalculation, no AI call needed
-- Comparable rentals table with per-source citations
-- Full conflict log with resolution status and reasoning
-- Verification checklist saved to localStorage between sessions
-- Notes field per property
+- **Paste any listing URL and get instant results** — works with Zillow, Redfin, Craigslist, Apartments.com, Trulia, and most public rental pages
+- **AI reads the listing and extracts the key details** — asking rent, bedrooms, bathrooms, sqft, lease dates, and property type are pulled out automatically
+- **Every detail is checked against public data** — cross-referenced against Zillow estimates, Redfin data, county parcel records, Census data, and city rent-control documents
+- **Conflicts are flagged automatically** — if the listing rent does not match Redfin's estimate or the parcel value does not match the MLS, you see it
+- **Each claim gets a clear status** — accepted, needs review, or rejected, so you know exactly what is confirmed and what still needs checking
+- **Comparable rental analysis built in** — nearby rentals with matching bedrooms and lease timing are pulled and ranked automatically
+- **At least 5 comps required before a confident decision is made** — the app tells you when there is not enough data rather than guessing
+- **Gross annual collection is calculated accurately** — uses actual vacancy days rather than a simple 12-month estimate
+- **Break-even calculator included** — shows you how many days of vacancy cost you a full month of rent
+- **Rent-control rules are checked automatically** — the app verifies lawful base rent, Certificate of Occupancy status, and applicable ordinances before giving a final decision
+- **Rent and vacancy simulator** — tweak the rent or vacancy days and see the impact on your numbers instantly, no AI call needed
+- **Verification checklist saves between sessions** — your open items and notes are stored in the browser so nothing is lost on refresh
+- **Works without an API key** — all 7 pre-researched cases and the full decision engine run without any AI key configured
+- **7 real pre-researched cases included** — New Brunswick NJ, Philadelphia PA, Chicago IL, Miami FL, Seattle WA, Austin TX, and Nashville TN, each with fully worked evidence and a final decision
+- **AI explanation is optional and falls back gracefully** — if the AI step fails, the deterministic decision and all evidence still display normally with a clear label
 
 ---
 
@@ -52,9 +42,9 @@ The app works in three paths:
 
 ![RentReady architecture at a glance](public/arch-diagram.png)
 
-The pipeline: public sources → snapshot + normalize → AI evidence extraction → reconciliation (TypeScript) → decision engine (TypeScript) → AI explanation → landlord workspace → outcome.
+The pipeline: public sources, snapshot and normalize, AI evidence extraction, reconciliation in TypeScript, decision engine in TypeScript, AI explanation, landlord workspace, outcome.
 
-The Anthropic API is the only external runtime call and only fires when you click "Analyze evidence." The decision engine is authoritative — Stage 2 AI produces explanation text only and falls back to a labeled template if unavailable.
+The Anthropic API is the only external runtime call and only fires when you click "Analyze evidence." The decision engine is authoritative. The AI explanation step produces summary text only and falls back to a labeled template if unavailable.
 
 ---
 
@@ -95,7 +85,7 @@ cp .env.example .env.local
 # ANTHROPIC_API_KEY=sk-ant-...
 ```
 
-Without the key the app still loads all pre-researched cases and runs the full decision engine — only the URL extraction and explanation steps are skipped, and both are labeled clearly on screen.
+Without the key the app still loads all pre-researched cases and runs the full decision engine. Only the URL extraction and explanation steps are skipped, and both are labeled clearly on screen.
 
 ---
 
@@ -106,7 +96,7 @@ Without the key the app still loads all pre-researched cases and runs the full d
 - **Animations:** Framer Motion
 - **Validation:** Zod
 - **AI:** Anthropic SDK (Claude)
-- **Tests:** Vitest — 84 passing
+- **Tests:** Vitest, 84 passing
 - **Storage:** JSON snapshots in git, localStorage for workspace state
 
 No database, auth, scraper, or agent framework.
